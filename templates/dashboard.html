@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Overview • GAMERSTEAL{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div><div class="eyebrow">SERVER MANAGEMENT / OVERVIEW</div><h1>Dashboard</h1></div>
+  <div class="profile"><div class="profile-avatar">{{ logged_user.global_name[:1]|upper }}</div><div><b>{{ logged_user.global_name }}</b><small>OWNER ACCESS</small></div></div>
+</header>
+
+<section class="welcome">
+  <div><div class="eyebrow">YOUR SERVER</div><h2>{{ guild.name }}</h2><p>All systems in one place. Welcome to your control center.</p></div>
+  {% if guild_icon %}<img class="guild-icon" src="{{ guild_icon }}" alt="Server icon">{% else %}<div class="guild-icon fallback">G</div>{% endif %}
+</section>
+
+<div class="stats">
+  <article class="stat"><span>MEMBERS</span><strong>{{ stats.members }}</strong><small>Server community</small></article>
+  <article class="stat"><span>CHANNELS</span><strong>{{ stats.channels }}</strong><small>Text and voice</small></article>
+  <article class="stat"><span>ROLES</span><strong>{{ stats.roles }}</strong><small>Configured roles</small></article>
+  <article class="stat"><span>ACCESS</span><strong class="green-text">PRIVATE</strong><small>Owner-only login</small></article>
+</div>
+
+<section class="section" id="moderation">
+  <div class="section-heading"><div><div class="eyebrow">SERVER TOOLS</div><h2>Moderation</h2></div><span class="tag">OWNER ONLY</span></div>
+  <div class="panel">
+    <div class="form-grid">
+      <label>Discord User ID<input id="mod-user" placeholder="Enter member ID"></label>
+      <label>Reason<input id="mod-reason" placeholder="Reason for action"></label>
+      <label>Timeout duration (minutes)<input id="mod-minutes" type="number" min="1" max="40320" value="10"></label>
+    </div>
+    <div class="actions">
+      <button class="btn danger" onclick="moderate('ban')">Ban</button>
+      <button class="btn danger-outline" onclick="moderate('kick')">Kick</button>
+      <button class="btn" onclick="moderate('timeout')">Timeout</button>
+      <button class="btn secondary" onclick="moderate('untimeout')">Remove timeout</button>
+    </div>
+    <div id="mod-result" class="result"></div>
+  </div>
+</section>
+
+<section class="section" id="channels">
+  <div class="section-heading"><div><div class="eyebrow">SERVER STRUCTURE</div><h2>Quick channel creator</h2></div></div>
+  <div class="panel">
+    <div class="form-grid channel-grid">
+      <label>Channel name<input id="channel-name" placeholder="new-channel"></label>
+      <label>Channel type<select id="channel-type"><option value="text">Text channel</option><option value="voice">Voice channel</option></select></label>
+    </div>
+    <button class="btn" onclick="createChannel()">＋ Create channel</button>
+    <div id="channel-result" class="result"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">LIVE SERVER DATA</div><h2>Channels & roles</h2></div></div>
+  <div class="data-columns">
+    <div class="panel"><h3>Channels <span class="count">{{ channels|length }}</span></h3>
+      <div class="data-list">
+      {% for channel in channels[:14] %}
+        <div class="data-row"><span>{{ '🔊' if channel.type == 2 else '#' }}</span><b>{{ channel.name }}</b><small>{{ 'VOICE' if channel.type == 2 else 'TEXT' }}</small></div>
+      {% endfor %}
+      {% if not channels %}<p class="muted">No channels found.</p>{% endif %}
+      </div>
+    </div>
+    <div class="panel"><h3>Roles <span class="count">{{ roles|length - 1 }}</span></h3>
+      <div class="data-list">
+      {% for role in roles|reverse %}
+        {% if not role.managed and role.name != '@everyone' %}
+          <div class="data-row"><span class="role-dot"></span><b>{{ role.name }}</b><small>{{ role.position }}</small></div>
+        {% endif %}
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<footer>GAMERSTEAL CONTROL CENTER <span>SECURE OWNER SESSION</span></footer>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Login • GAMERSTEAL{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="brand big"><span class="brand-mark">G</span><div><b>GAMERSTEAL</b><small>CONTROL CENTER</small></div></div>
+  <div class="eyebrow">PRIVATE ADMIN PORTAL</div>
+  <h1>Welcome back.</h1>
+  <p class="muted">Sign in with Discord to access your server control panel.</p>
+  <a class="discord-button" href="{{ url_for('login') }}">◉ &nbsp; Continue with Discord</a>
+  <div class="secure-note">⌑ &nbsp; Restricted to the authorized owner account</div>
+</section>
+{% endblock %}
